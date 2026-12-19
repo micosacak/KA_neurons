@@ -1,7 +1,7 @@
 import scanpy as sc, pandas as pd, numpy as np, matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt, matplotlib.gridspec as gs, warnings; warnings.filterwarnings("ignore")
 from adjustText import adjust_text
-plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8,'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42})
+plt.rcParams.update({'font.family':['Liberation Sans','DejaVu Sans'],'mathtext.fontset':'custom','mathtext.rm':'Liberation Sans','mathtext.it':'Liberation Sans:italic','mathtext.bf':'Liberation Sans:bold','font.size':8,'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42})
 C1,C2='#3B6FB6','#D1495B'
 K=sc.read('pub/ka_clean_umap.h5ad'); K.obs['ka']=K.obs.ka.astype(str)
 st=['1dpf','2dpf','3dpf','5dpf']; U=K.obsm['X_umap']; isA=(K.obs.ka=="KA'").values
@@ -39,20 +39,5 @@ for i,p in enumerate(pairs):
 ax.axvline(0,c='grey',lw=0.6); ax.set_yticks(range(len(pairs)),[p.replace('~','–') for p in pairs],style='italic'); ax.invert_yaxis()
 ax.set_xlabel('co-variation across stage-matched metacells (r, 95% subsampling interval)')
 ax.legend([plt.Line2D([],[],c=C1),plt.Line2D([],[],c=C2)],['KA′','KA″'],frameon=False,fontsize=7,loc='lower right')
-fig.savefig('pub/Figure4.png',dpi=300,bbox_inches='tight'); fig.savefig('pub/Figure4.pdf',bbox_inches='tight'); plt.close()
-
-# ---------- Figure 6: summary model
-I=lambda g: r'$\it{'+g+'}$'
-fig=plt.figure(figsize=(7.2,3.9)); ax=fig.add_axes([0,0,1,1]); ax.axis('off'); ax.set_xlim(0,20); ax.set_ylim(0,10.4)
-def box(x,y,w,h,t,fc,fs=7.2): ax.add_patch(plt.Rectangle((x,y),w,h,fc=fc,ec='k',lw=0.6)); ax.text(x+w/2,y+h/2,t,ha='center',va='center',fontsize=fs,linespacing=1.5)
-box(0.2,7.9,5.6,2.3,'pMN progenitor ('+I('olig2')+')\nfirst: '+I('gata3')+', '+I('tal1'),'#dbe6f4')
-box(14.2,7.9,5.6,2.3,'lateral floor plate ('+I('nkx2.2a/b')+')\nfirst: '+I('gata2a')+', '+I('tal2'),'#f6d8dc')
-box(6.6,7.9,6.8,2.3,'later: shared TF core\n'+' · '.join(I(g) for g in ['gata2a','gata3','tal1','tal2'])+'\n'+' · '.join(I(g) for g in ['sox1a/b','nkx6.1','insm1a']),'#eeeeee')
-box(0.2,2.9,8.6,4.1,"KA′\nhigher "+I('gata3')+", "+I('sox1a')+", "+I('sox1b')+"\nhigher "+I('her6')+"\nalso: "+I('zbtb16b')+", "+I('smad1')+", "+I('tcf21')+"\nlater maturation",'#dbe6f4')
-box(11.2,2.9,8.6,4.1,"KA″\nretains "+I('foxa2')+", "+I('nkx2.2a/b')+"\nearlier maturation\nfrom 2 dpf: higher "+I('id4')+",\n"+I('id4')+" co-varies with "+I('tal1')+" and "+I('gata2a'),'#f6d8dc')
-box(2.5,0.1,15.0,2.0,'shared output: '+', '.join(I(g) for g in ['gad1b','gad2','slc32a1','pkd2l1','pkd1l2a'])+'\nsubtype output: '+I('sst1.1')+' (KA′)  |  '+I('urp1')+', '+I('urp2')+' (KA″)','white')
-kw=dict(arrowprops=dict(arrowstyle='->',lw=0.8))
-ax.annotate('',(3.0,7.0),(3.0,7.9),**kw); ax.annotate('',(17.0,7.0),(17.0,7.9),**kw)
-ax.annotate('',(7.0,7.0),(8.5,7.9),**kw); ax.annotate('',(13.0,7.0),(11.5,7.9),**kw)
-ax.annotate('',(6.5,2.1),(4.5,2.9),**kw); ax.annotate('',(13.5,2.1),(15.5,2.9),**kw)
-fig.savefig('pub/Figure6.png',dpi=300,bbox_inches='tight'); fig.savefig('pub/Figure6.pdf',bbox_inches='tight'); plt.close()
+fig.savefig('pub/Figure4.png',dpi=600,bbox_inches='tight'); fig.savefig('pub/Figure4.pdf',bbox_inches='tight'); plt.close()
+# Figure 6 (working model) is drawn by 12_figure6_model.py.

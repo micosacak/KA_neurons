@@ -13,5 +13,6 @@ igraph==1.0.0
 matplotlib==3.11.2
 # scrublet==0.2.3      # only needed for script 04 without KA_cells_used_in_paper.csv (Python <= 3.11)
 umap-learn             # original scripts (UMAP display)
+adjustText==1.4.0      # gene labels in Figs 1-4 and 6 (scripts/sox1a/07, 10, 11) and Fig. S5 (scripts/daniocell/04_figureS1.py)
 # Original analyses (scripts/) were run with scanpy 1.12, anndata 0.13, pydeseq2 0.5.4, scrublet 0.2.3,
 # scikit-learn 1.9, leidenalg 0.12, umap-learn 0.5, matplotlib 3.11 and adjustText.

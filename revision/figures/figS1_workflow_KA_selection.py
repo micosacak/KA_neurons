@@ -27,7 +27,7 @@ def letter(fig, ax, s, dx=0.0, dy=0.012):
     fig.text(p.x0 + dx, p.y1 + dy, s, fontsize=10, fontweight="bold", va="bottom", ha="left")
 
 
-fig = plt.figure(figsize=(7.2, 9.2))
+fig = plt.figure(figsize=(6.9, 8.0))   # 176 x 207 mm, within the 180 x 210 mm limit of Biology Open
 G = fig.add_gridspec(3, 4, height_ratios=[3.0, 3.35, 1.75], hspace=0.28, wspace=0.12,
                      left=0.04, right=0.98, top=0.97, bottom=0.04)
 
@@ -61,7 +61,7 @@ box(X["c4"][0], yT + 7.9, X["c4"][1], 7.1, "KA′ (" + it("sst1.1") + ")\nn = 2,
 box(X["c4"][0], yT, X["c4"][1], 7.1, "KA″ (" + it("urp1") + ")\nn = 929 (E)", fc=F2, ec=C2)
 hs = 4.6
 for i, t in enumerate(["Pseudobulk comparison\nFigs 2, 3; Tables S2, S3", "Metacell co-variation\nFig. 4; Table S4",
-                       "Robustness, GO terms\nFigs S5, S6"]):
+                       "Robustness, GO terms\nFigs S3, S4"]):
     box(X["c5"][0], yT + hT - (i + 1) * hs - i * 0.6, X["c5"][1], hs, t, fc="white", ec="#555555")
 yc = yT + hT / 2
 for a, b in [("c1", "c2"), ("c2", "c3")]:
@@ -75,7 +75,7 @@ box(X["c2"][0], r1, X["c2"][1], h, "KA cluster\n(glia.30)\n333 cells")
 box(X["c3"][0], r1, X["c3"][1], h, "Sub-clusters assigned\nby " + it("sst1.1") + " or\n" + it("urp1") + "/" + it("urp2"))
 box(X["c4"][0], r1 + 3.9, X["c4"][1], 3.7, "KA′, n = 159", fc=F1, ec=C1)
 box(X["c4"][0], r1, X["c4"][1], 3.7, "KA″, n = 123", fc=F2, ec=C2)
-box(X["c5"][0], r1, X["c5"][1], h, "Replication\nFig. S3; Table S5", fc="white", ec="#555555")
+box(X["c5"][0], r1, X["c5"][1], h, "Replication\nFig. S5; Table S5", fc="white", ec="#555555")
 box(X["c2"][0], r2, X["c2"][1], h, "Spinal cord cells\nup to 24 hpf")
 box(X["c3"][0], r2, X["c3"][1], h, "Domain markers:\n" + it("olig2") + " or " + it("nkx2.2a/b") + ",\n" + it("nkx2.9") + ", " + it("foxa2"))
 box(X["c4"][0], r2 + 3.9, X["c4"][1], 3.7, "pMN-marker$^{+}$", fc=F1, ec=C1)
@@ -135,4 +135,4 @@ for ax, l in [(A, "A"), (B, "B"), (Cx, "C"), (axs[0], "D"), (axs[2], "E")]:
 fig.text(axs[3].get_position().x1 - 0.005, axs[3].get_position().y0 - 0.032, "colour: log-normalised expression",
          fontsize=7, ha="right", color="#555555")
 fig.savefig(os.path.join(OUTD, "FigS1_workflow_KA_selection.png"), dpi=600, bbox_inches="tight")
-fig.savefig(os.path.join(OUTD, "FigS1_workflow_KA_selection.pdf"), bbox_inches="tight")
+fig.savefig(os.path.join(OUTD, "FigS1_workflow_KA_selection.pdf"), dpi=600, bbox_inches="tight")

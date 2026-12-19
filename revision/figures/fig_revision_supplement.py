@@ -1,6 +1,6 @@
 """Supplementary figures for the revision, drawn from the tables in revision_out/ (run r1-r7 first).
 
-Fig. S5 (robustness of the KA'/KA'' comparison), six panels:
+Fig. S3 (robustness of the KA'/KA'' comparison), six panels:
   A  marker ranking without DESeq2 (Wilcoxon, mean log2 ratio over stages) against the DESeq2 log2FC (Table S2)
   B  DESeq2 log2FC with all cells against the re-run without the 1 dpf cells
   C  fraction of cycling cells per stage (core proliferation genes) in KA', KA'' and all other cells
@@ -8,12 +8,12 @@ Fig. S5 (robustness of the KA'/KA'' comparison), six panels:
      cluster, and the median over the other clusters
   E  fraction of cells in which at least three, or all four, of gata2a, gata3, tal1 and tal2 are detected
   F  Daniocell precursors up to 24 hpf without selection for the TFs: fraction expressing each TF
-Fig. S6 (top genes and GO terms), three panels:
+Fig. S4 (top genes and GO terms), three panels:
   A  dot plot of the 15 genes with the lowest DESeq2 padj in each direction (sst1.1, urp1, urp2 left out),
      per subtype and stage
   B, C  GO biological-process terms enriched among the genes higher in KA' (B) and in KA'' (C) (top six, FDR < 0.25;
      number of genes at the end of each bar)
-Outputs: FigS5_revision_robustness.png, FigS6_revision_dotplot_GO.png (in OUT)
+Outputs: FigS3_revision_robustness.png, FigS4_revision_dotplot_GO.png (in OUT)
 """
 import os, re, numpy as np, pandas as pd, matplotlib
 matplotlib.use("Agg")
@@ -32,7 +32,7 @@ SL = ["1", "2", "3", "5"]
 plt.rcParams.update({"font.size": 8, "axes.labelsize": 8, "axes.titlesize": 8, "xtick.labelsize": 7,
                      "ytick.labelsize": 7, "legend.fontsize": 7, "axes.spines.top": False,
                      "axes.spines.right": False, "axes.titlelocation": "left", "legend.frameon": False,
-                     "savefig.dpi": 400, "savefig.bbox": "tight", "pdf.fonttype": 42})
+                     "savefig.dpi": 600, "font.family": ["Liberation Sans", "DejaVu Sans"], "mathtext.fontset": "custom", "mathtext.rm": "Liberation Sans", "mathtext.it": "Liberation Sans:italic", "mathtext.bf": "Liberation Sans:bold",  "savefig.bbox": "tight", "pdf.fonttype": 42})
 rd = lambda f, **k: pd.read_csv(os.path.join(OUT, f), **k)
 
 
@@ -40,8 +40,8 @@ def letter(ax, s, dx=-0.2):
     ax.text(dx, 1.08, s, transform=ax.transAxes, fontsize=9, fontweight="bold", va="bottom", ha="left")
 
 
-# ---------------- Fig. S5 ----------------
-fig6, ax = plt.subplots(2, 3, figsize=(7.2, 4.9))
+# ---------------- Fig. S3 ----------------
+fig6, ax = plt.subplots(2, 3, figsize=(6.9, 4.9))
 fig6.subplots_adjust(wspace=0.62, hspace=0.75)
 
 # A: marker ranking vs DESeq2
@@ -147,9 +147,9 @@ f.set_title("Precursors without TF selection")
 f.legend(loc="upper left", handletextpad=0.4, handlelength=1, borderaxespad=0)
 f.set_ylim(0, 7)
 letter(f, "F")
-fig6.savefig(os.path.join(FIG, "FigS5_revision_robustness.png"))
+fig6.savefig(os.path.join(FIG, "FigS3_revision_robustness.png")); fig6.savefig(os.path.join(FIG, "FigS3_revision_robustness.pdf"))
 
-# ---------------- Fig. S6 (top genes) ----------------
+# ---------------- Fig. S4 (top genes) ----------------
 import textwrap
 
 
@@ -162,7 +162,7 @@ def letter_fig(fig, ax, s):
 D = rd("dotplot_top_genes.csv")
 genes = list(dict.fromkeys(D.gene))
 groups = [(ka, st) for ka in (KA1, KA2) for st in STAGES]
-fig7 = plt.figure(figsize=(7.2, 5.4))
+fig7 = plt.figure(figsize=(6.55, 5.4))   # 175 mm wide, within the 180 mm limit of Biology Open
 outer = fig7.add_gridspec(2, 1, height_ratios=[1.1, 1], hspace=0.75)
 top = outer[0].subgridspec(2, 2, width_ratios=[30, 1], height_ratios=[1, 1], wspace=0.05, hspace=0.6)
 a7 = fig7.add_subplot(top[:, 0]); lg = fig7.add_subplot(top[0, 1]); cax = fig7.add_subplot(top[1, 1])
@@ -211,4 +211,4 @@ for k, (lab, col, title) in enumerate([("higher in KA'", C1, f"GO terms, genes h
     axs.append(axg)
 for ax_, l_ in zip([a7] + axs, "ABC"):
     letter_fig(fig7, ax_, l_)
-fig7.savefig(os.path.join(FIG, "FigS6_revision_dotplot_GO.png"))
+fig7.savefig(os.path.join(FIG, "FigS4_revision_dotplot_GO.png")); fig7.savefig(os.path.join(FIG, "FigS4_revision_dotplot_GO.pdf"))

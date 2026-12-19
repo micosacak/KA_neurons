@@ -1,7 +1,7 @@
 import scanpy as sc, pandas as pd, numpy as np, matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt, matplotlib.gridspec as gs, warnings; warnings.filterwarnings("ignore")
 from adjustText import adjust_text
-plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8,'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42})
+plt.rcParams.update({'font.family':['Liberation Sans','DejaVu Sans'],'mathtext.fontset':'custom','mathtext.rm':'Liberation Sans','mathtext.it':'Liberation Sans:italic','mathtext.bf':'Liberation Sans:bold','font.size':8,'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42})
 C1,C2='#3B6FB6','#D1495B'
 K=sc.read('pub/ka_clean_umap.h5ad'); K.obs['ka']=K.obs.ka.astype(str)
 st=['1dpf','2dpf','3dpf','5dpf']; U=K.obsm['X_umap']; isA=(K.obs.ka=="KA'").values
@@ -19,7 +19,7 @@ def dot(ax,genes,groups):
     ax.set_xticks(range(len(genes)),genes,rotation=90,style='italic'); ax.set_yticks(range(len(groups)),[nice(k)+(' '+s.replace('dpf',' dpf') if s else '') for k,s in groups])
     ax.set_xlim(-0.6,len(genes)-0.4); ax.set_ylim(len(groups)-0.5,-0.5); ax.spines[:].set_visible(False); ax.tick_params(length=0)
 def dotlegend(fig,x,y):
-    a=fig.add_axes([x,y,0.12,0.06]); a.axis('off')
+    a=fig.add_axes([x,y,0.15,0.06]); a.axis('off')
     for i,p in enumerate([0.25,0.5,0.75,1.0]): a.scatter(i,0,s=p*60,c='lightgrey',edgecolors='grey',linewidths=0.3); a.text(i,-0.9,f'{int(p*100)}%',ha='center',fontsize=6)
     a.set_xlim(-0.5,3.5); a.set_ylim(-1.5,0.8); a.text(1.5,0.7,'% cells expressing',ha='center',fontsize=6)
 grp=[(k,s) for k in ["KA'","KA''"] for s in st]
@@ -35,7 +35,7 @@ for i,g in enumerate(['sst1.1','urp1','foxa2','nkx2.2a']):
     ax=fig.add_subplot(G[2,i]); x=expr(g); o=np.argsort(x); ax.scatter(U[o,0],U[o,1],c=x[o],s=1,cmap='Reds',lw=0,vmin=0,vmax=np.percentile(x[x>0],99))
     ax.set_title(g,style='italic'); ax.set_xticks([]);ax.set_yticks([])
     if i==0: lab(ax,'C',-0.2)
-fig.savefig('pub/Figure1.png',dpi=300,bbox_inches='tight'); fig.savefig('pub/Figure1.pdf',bbox_inches='tight'); plt.close()
+fig.savefig('pub/Figure1.png',dpi=600,bbox_inches='tight'); fig.savefig('pub/Figure1.pdf',bbox_inches='tight'); plt.close()
 # ---------- Figure 2
 core=['gata2a','gata3','tal1','tal2','sox1a','sox1b','nkx6.1','insm1a']
 fig=plt.figure(figsize=(7.2,6.8)); G=gs.GridSpec(2,2,figure=fig,height_ratios=[1.1,1],width_ratios=[1.1,1],hspace=0.45,wspace=0.45)
@@ -60,7 +60,7 @@ cb=plt.colorbar(im,ax=ax,shrink=0.8); cb.set_label('log2 FC KA″/KA′',fontsiz
 ax=fig.add_subplot(G[1,1]); lab(ax,'C',-0.25)
 dot(ax,['gad1b','gad2','slc32a1','pkd2l1','pkd1l2a','sst1.1','urp1','urp2'],[("KA'",None),("KA''",None)])
 ax.set_ylim(1.6,-1.0); ax.axvline(4.5,color='grey',lw=0.5,ls='--'); ax.text(2,-0.75,'shared',ha='center',fontsize=7); ax.text(6,-0.75,'subtype-specific',ha='center',fontsize=7)
-fig.savefig('pub/Figure2.png',dpi=300,bbox_inches='tight'); fig.savefig('pub/Figure2.pdf',bbox_inches='tight'); plt.close()
+fig.savefig('pub/Figure2.png',dpi=600,bbox_inches='tight'); fig.savefig('pub/Figure2.pdf',bbox_inches='tight'); plt.close()
 # ---------- Figure 3
 fig=plt.figure(figsize=(7.2,7.4)); G=gs.GridSpec(2,1,figure=fig,height_ratios=[1,1.05],hspace=0.5)
 ax=fig.add_subplot(G[0]); lab(ax,'A',-0.07)
@@ -74,14 +74,14 @@ ax.text(0.99,0.40,f'{int(up.sum())} TFs higher in KA″',transform=ax.transAxes,
 ax.text(0.01,0.40,f'{int(dn.sum())} TFs higher in KA′',transform=ax.transAxes,color=C1,fontsize=8)
 labs=['foxa2','nkx2.2a','nkx2.2b','sox13','foxp2','sox5','myca','arid3a','insm1b','gata3','sox1a','sox1b','her6','zbtb16b','smad1','tcf21','hoxb8a','id4','id2b']
 txt=[ax.text(T.loc[g,'log2FoldChange'],y[g],g,fontsize=6.5,style='italic') for g in labs]
-txt+= [ax.text(0.3,3.5,'gata2a, tal1, tal2\n(n.s.)',fontsize=6.5,style='italic',ha='center')]
-ax.annotate('',(0.05,0.3),(0.3,3.3),arrowprops=dict(arrowstyle='-',lw=0.4,color='grey'))
+txt+= [ax.text(0.45,13.2,r'$\it{gata2a}$, $\it{tal1}$, $\it{tal2}$ (n.s.)',fontsize=6.5,ha='center')]
+ax.annotate('',(0.12,0.5),(0.4,12.8),arrowprops=dict(arrowstyle='-',lw=0.4,color='grey'))
 adjust_text(txt[:-1],ax=ax,arrowprops=dict(arrowstyle='-',lw=0.3,color='grey'),expand=(1.4,1.8))
 ax=fig.add_subplot(G[1]); lab(ax,'B',-0.07)
 dot(ax,['foxa2','nkx2.2a','nkx2.2b','sox13','foxp2','foxp4','sox5','arid3a','myca','prox1a','zbtb16b','nr2f1b','tcf21','smad1','sall2','her6','sox1a','hoxb8a'],grp)
 ax.axvline(9.5,color='grey',lw=0.5,ls='--'); ax.text(4.5,-0.9,'higher in KA″',ha='center',fontsize=7,color=C2); ax.text(13.5,-0.9,'higher in KA′',ha='center',fontsize=7,color=C1); ax.set_ylim(7.5,-1.2)
 dotlegend(fig,0.86,0.40)
-fig.savefig('pub/Figure3.png',dpi=300,bbox_inches='tight'); fig.savefig('pub/Figure3.pdf',bbox_inches='tight'); plt.close()
+fig.savefig('pub/Figure3.png',dpi=600,bbox_inches='tight'); fig.savefig('pub/Figure3.pdf',bbox_inches='tight'); plt.close()
 # ---------- Figure 4
 S=pd.read_csv('pub/covariation_subsample_long.csv')
 fig=plt.figure(figsize=(7.2,9.8)); G=gs.GridSpec(3,1,figure=fig,height_ratios=[1,0.95,1.0],hspace=0.5)
@@ -109,5 +109,5 @@ kw=dict(arrowprops=dict(arrowstyle='->',lw=0.8))
 ax.annotate('',(3.0,6.8),(3.0,7.7),**kw); ax.annotate('',(17.0,6.8),(17.0,7.7),**kw)
 ax.annotate('',(7.0,6.8),(8.5,7.7),**kw); ax.annotate('',(13.0,6.8),(11.5,7.7),**kw)
 ax.annotate('',(6.5,2.0),(4.5,2.9),**kw); ax.annotate('',(13.5,2.0),(15.5,2.9),**kw)
-fig.savefig('pub/Figure4.png',dpi=300,bbox_inches='tight'); fig.savefig('pub/Figure4.pdf',bbox_inches='tight'); plt.close()
+fig.savefig('pub/Figure4.png',dpi=600,bbox_inches='tight'); fig.savefig('pub/Figure4.pdf',bbox_inches='tight'); plt.close()
 print('ok')

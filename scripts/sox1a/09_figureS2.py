@@ -1,5 +1,5 @@
 import pandas as pd, numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8,'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42})
+plt.rcParams.update({'font.family':['Liberation Sans','DejaVu Sans'],'mathtext.fontset':'custom','mathtext.rm':'Liberation Sans','mathtext.it':'Liberation Sans:italic','mathtext.bf':'Liberation Sans:bold','font.size':8,'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42})
 C1,C2='#3B6FB6','#D1495B'; st=['1dpf','2dpf','3dpf','5dpf']; xl=['1','2','3','5']
 P=pd.read_csv('pub/stage_markers.csv'); C=pd.read_csv('pub/stage_covariation.csv')
 fig,axs=plt.subplots(2,3,figsize=(7.2,4.8)); plt.subplots_adjust(wspace=0.45,hspace=0.6)
@@ -20,4 +20,4 @@ for ax,pair,t in [(axs[1,1],'id4~tal1','id4–tal1'),(axs[1,2],'id4~gata2a','id4
     for i,s in enumerate(st):
         p=d[d.stage==s].p_diff.values[0]; ax.text(i,0.84,'**' if p<0.01 else ('*' if p<0.05 else ('n.s.' if p>=0.1 else f'{p:.2f}')),ha='center',fontsize=6.5)
 axs[1,1].text(-0.35,1.12,'C',transform=axs[1,1].transAxes,fontsize=12,fontweight='bold')
-fig.savefig('pub/FigureS2.png',dpi=300,bbox_inches='tight'); fig.savefig('pub/FigureS2.pdf',bbox_inches='tight')
+fig.savefig('pub/FigureS2.png',dpi=600,bbox_inches='tight'); fig.savefig('pub/FigureS2.pdf',bbox_inches='tight')

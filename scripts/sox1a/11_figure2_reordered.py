@@ -1,7 +1,7 @@
 import scanpy as sc, pandas as pd, numpy as np, matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt, matplotlib.gridspec as gs, warnings; warnings.filterwarnings("ignore")
 from adjustText import adjust_text
-plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8,'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42})
+plt.rcParams.update({'font.family':['Liberation Sans','DejaVu Sans'],'mathtext.fontset':'custom','mathtext.rm':'Liberation Sans','mathtext.it':'Liberation Sans:italic','mathtext.bf':'Liberation Sans:bold','font.size':8,'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42})
 C1,C2='#3B6FB6','#D1495B'
 K=sc.read('pub/ka_clean_umap.h5ad'); K.obs['ka']=K.obs.ka.astype(str)
 st=['1dpf','2dpf','3dpf','5dpf']; U=K.obsm['X_umap']; isA=(K.obs.ka=="KA'").values
@@ -19,7 +19,7 @@ def dot(ax,genes,groups):
     ax.set_xticks(range(len(genes)),genes,rotation=90,style='italic'); ax.set_yticks(range(len(groups)),[nice(k)+(' '+s.replace('dpf',' dpf') if s else '') for k,s in groups])
     ax.set_xlim(-0.6,len(genes)-0.4); ax.set_ylim(len(groups)-0.5,-0.5); ax.spines[:].set_visible(False); ax.tick_params(length=0)
 def dotlegend(fig,x,y):
-    a=fig.add_axes([x,y,0.12,0.06]); a.axis('off')
+    a=fig.add_axes([x,y,0.15,0.06]); a.axis('off')
     for i,p in enumerate([0.25,0.5,0.75,1.0]): a.scatter(i,0,s=p*60,c='lightgrey',edgecolors='grey',linewidths=0.3); a.text(i,-0.9,f'{int(p*100)}%',ha='center',fontsize=6)
     a.set_xlim(-0.5,3.5); a.set_ylim(-1.5,0.8); a.text(1.5,0.7,'% cells expressing',ha='center',fontsize=6)
 grp=[(k,s) for k in ["KA'","KA''"] for s in st]
@@ -52,4 +52,4 @@ im=ax.imshow(F.values,cmap='RdBu_r',vmin=-2,vmax=2,aspect='auto'); ax.set_xticks
 for i in range(4):
     for j in range(len(core)): ax.text(j,i,f'{F.values[i,j]+0.0:.1f}'.replace('-0.0','0.0'),ha='center',va='center',fontsize=6.5)
 cb=plt.colorbar(im,ax=ax,shrink=0.9,pad=0.02); cb.set_label('log2 FC KA″/KA′',fontsize=7); ax.spines[:].set_visible(False)
-fig.savefig('pub/Figure2.png',dpi=300,bbox_inches='tight'); fig.savefig('pub/Figure2.pdf',bbox_inches='tight'); plt.close()
+fig.savefig('pub/Figure2.png',dpi=600,bbox_inches='tight'); fig.savefig('pub/Figure2.pdf',bbox_inches='tight'); plt.close()
